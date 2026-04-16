@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a1a">
+<title>Surajit — Fitness Plan by Surabhi</title>
+<style>
+/* ── FONTS: system only, no external requests ── */
+:root {
+  --serif: 'Georgia', 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --ink: #1a1a1a; --ink-mid: #444; --ink-soft: #888;
+  --paper: #faf8f4; --warm: #f2ede4;
+  --accent: #c0392b; --accent-soft: #fdf0ee;
+  --teal: #1a6b5a; --teal-soft: #e6f4f1;
+  --amber-soft: #fdf4e3; --amber: #c17f24;
+  --border: #e2dcd3;
+  --info: #1d56c4; --info-soft: #eef3fd;
+  --nav: 60px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; background: var(--paper); }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+  padding-bottom: calc(var(--nav) + 12px);
+}
+
+/* ── BOTTOM NAV ── */
+.bnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--nav); background: #111;
+  display: flex; z-index: 999;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+}
+.bnav a {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 3px; text-decoration: none;
+  color: rgba(255,255,255,0.38);
+  font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--sans); transition: color 0.15s;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bnav a:active { color: #fff; }
+.bnav-icon { font-size: 18px; line-height: 1; }
+
+/* ── COVER ── */
+#cover {
+  background: var(--ink); color: #fff;
+  padding: 52px 22px 52px;
+  position: relative; overflow: hidden;
+}
+#cover::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.cover-eyebrow {
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 18px;
+}
+.cover-name {
+  font-family: var(--serif); font-size: 52px;
+  line-height: 1.0; margin-bottom: 14px; font-weight: 400;
+}
+.cover-name em { color: var(--accent); font-style: italic; }
+.cover-sub {
+  font-size: 14px; color: rgba(255,255,255,0.45);
+  line-height: 1.7; margin-bottom: 28px; max-width: 300px;
+}
+.cover-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px; }
+.cpill {
+  font-size: 11px; padding: 4px 11px; border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.55);
+}
+.cover-coach { font-family: var(--serif); font-size: 18px; font-style: italic; color: rgba(255,255,255,0.5); }
+.cover-role { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-top: 3px; }
+
+/* ── SECTION ANCHORS ── */
+.sec-anchor { display: block; }
+
+/* ── PAGE HEADER ── */
+.ph {
+  padding: 28px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+}
+.ph-eye {
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 6px;
+}
+.ph-title {
+  font-family: var(--serif); font-size: 28px;
+  font-weight: 400; line-height: 1.15; color: var(--ink);
+}
+
+/* ── CONTENT WRAPPER ── */
+.cx { padding: 18px 16px; }
+
+/* ── CARDS ── */
+.card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+}
+.card.hi { border-color: var(--accent); border-width: 2px; }
+.ch {
+  padding: 13px 15px; background: var(--warm);
+  border-bottom: 1px solid var(--border);
+}
+.ch.acc { background: var(--accent-soft); }
+.ch.dark { background: var(--ink); }
+.ct { font-weight: 500; font-size: 14px; line-height: 1.4; }
+.ch.acc .ct { color: var(--accent); }
+.ch.dark .ct { color: #fff; }
+.cm { font-size: 11px; color: var(--ink-soft); margin-top: 3px; }
+.ch.dark .cm { color: rgba(255,255,255,0.45); }
+.cb {
+  padding: 13px 15px;
+  font-size: 13.5px; color: var(--ink-mid); line-height: 1.8;
+}
+
+/* ── ALERTS ── */
+.al {
+  border-radius: 10px; padding: 12px 14px;
+  margin-bottom: 11px; font-size: 13.5px; line-height: 1.7;
+}
+.al.d { background: var(--accent-soft); border-left: 3px solid var(--accent); color: #7a1a14; }
+.al.w { background: var(--amber-soft); border-left: 3px solid var(--amber); color: #5a3a0a; }
+.al.ok { background: var(--teal-soft); border-left: 3px solid var(--teal); color: #0d3d30; }
+.al.i { background: var(--info-soft); border-left: 3px solid var(--info); color: #1a3a8a; }
+.al b, .al strong { font-weight: 600; }
+
+/* ── NOTE (inside card) ── */
+.nt { border-radius: 8px; padding: 9px 11px; margin-top: 10px; font-size: 12.5px; line-height: 1.65; }
+.nt.d { background: var(--accent-soft); color: #7a1a14; }
+.nt.w { background: var(--amber-soft); color: #5a3a0a; }
+.nt.ok { background: var(--teal-soft); color: #0d3d30; }
+
+/* ── BADGE ── */
+.bx {
+  display: inline-block; font-size: 9.5px; font-weight: 600;
+  padding: 2px 7px; border-radius: 20px; margin-left: 4px; vertical-align: middle;
+}
+.bx.d { background: var(--accent); color: #fff; }
+.bx.ok { background: var(--teal); color: #fff; }
+.bx.i { background: var(--info); color: #fff; }
+.bx.w { background: var(--amber); color: #fff; }
+
+/* ── STATS GRID ── */
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; margin-bottom: 14px;
+}
+.st { background: var(--paper); padding: 14px 12px; }
+.stl { font-size: 10px; color: var(--ink-soft); letter-spacing: 0.03em; margin-bottom: 3px; }
+.stv { font-family: var(--serif); font-size: 21px; color: var(--ink); line-height: 1; }
+.stu { font-size: 10px; color: var(--ink-soft); margin-top: 2px; }
+
+/* ── TDEE ROWS ── */
+.tr { border-bottom: 1px solid var(--border); padding: 13px 15px; }
+.tr:last-child { border-bottom: none; }
+.trm { font-size: 10px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 3px; }
+.trv { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.trd { font-size: 12.5px; color: var(--ink-mid); line-height: 1.6; }
+
+/* ── CHECK-IN ROWS ── */
+.cir { border-bottom: 1px solid var(--border); padding: 13px 15px; }
+.cir:last-child { border-bottom: none; }
+.cil { font-size: 10px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+.civ { font-size: 13px; color: var(--ink-mid); line-height: 1.65; }
+
+/* ── WORKOUT DAY ── */
+.dc { border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+.dh {
+  background: var(--ink); color: #fff;
+  padding: 13px 15px; display: flex;
+  justify-content: space-between; align-items: center;
+  cursor: pointer; user-select: none;
+}
+.dtitle { font-weight: 500; font-size: 14px; }
+.dfocus {
+  font-size: 10px; background: rgba(255,255,255,0.1);
+  padding: 3px 9px; border-radius: 20px;
+  color: rgba(255,255,255,0.65); margin-top: 3px;
+}
+.dtog {
+  width: 22px; height: 22px; display: flex;
+  flex-direction: column; justify-content: center;
+  align-items: center; gap: 4px; flex-shrink: 0;
+}
+.dtog span {
+  display: block; width: 13px; height: 1.5px;
+  background: rgba(255,255,255,0.45);
+  transition: transform 0.22s, opacity 0.22s;
+  border-radius: 2px;
+}
+.dc.open .dtog span:first-child { transform: rotate(45deg) translate(3.5px, 3.5px); }
+.dc.open .dtog span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.dc.open .dtog span:last-child { transform: rotate(-45deg) translate(3.5px, -3.5px); }
+.dbody { display: none; border-top: 1px solid var(--border); }
+.dc.open .dbody { display: block; }
+.wu {
+  background: var(--teal-soft); padding: 10px 14px;
+  font-size: 12px; color: #0d3d30; line-height: 1.65;
+  border-bottom: 1px solid var(--border);
+}
+.exh {
+  display: grid; grid-template-columns: 1fr 36px 48px 44px;
+  padding: 7px 14px; background: var(--warm);
+  border-bottom: 1px solid var(--border);
+}
+.exh span {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.exh span:not(:first-child) { text-align: center; }
+.exrow {
+  display: grid; grid-template-columns: 1fr 36px 48px 44px;
+  padding: 10px 14px; border-bottom: 1px solid var(--border);
+  align-items: center; font-size: 13px;
+}
+.exrow:last-child { border-bottom: none; }
+.exrow:nth-child(even) { background: var(--warm); }
+.exname { color: var(--ink); line-height: 1.35; }
+.exnum { font-size: 12px; color: var(--ink-soft); text-align: center; }
+.cbar { padding: 10px 14px; font-size: 12.5px; border-top: 1px solid var(--border); }
+.cbar.ok { background: var(--teal-soft); color: #0d3d30; }
+.cbar.w { background: var(--amber-soft); color: #5a3a0a; }
+
+/* ── SNACK CARDS ── */
+.snk {
+  background: var(--warm); border: 1px solid var(--border);
+  border-radius: 12px; padding: 13px 14px; margin-bottom: 10px;
+}
+.snkn { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 5px; }
+.snkb { font-size: 13px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 5px; }
+.snkm { font-size: 11px; color: var(--ink-soft); }
+
+/* ── SUPPLEMENT ROWS ── */
+.sr { border-bottom: 1px solid var(--border); padding: 14px 15px; }
+.sr:last-child { border-bottom: none; }
+.srn { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.srt {
+  font-size: 12px; color: var(--info);
+  background: var(--info-soft); padding: 4px 9px;
+  border-radius: 6px; display: inline-block;
+  margin-bottom: 7px; line-height: 1.5;
+}
+.srw { font-size: 12.5px; color: var(--ink-mid); line-height: 1.65; }
+
+/* ── SAFETY ROWS ── */
+.sfr { border-bottom: 1px solid var(--border); padding: 13px 15px; }
+.sfr:last-child { border-bottom: none; }
+.sfl {
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--ink-soft); margin-bottom: 5px;
+}
+.sfv { font-size: 13px; color: var(--ink-mid); line-height: 1.7; }
+
+/* ── NAKPRO PILL ── */
+.nkp {
+  display: inline-block; background: #111; color: #fff;
+  font-size: 9.5px; font-weight: 600; padding: 2px 7px;
+  border-radius: 20px; margin-left: 4px; vertical-align: middle;
+  letter-spacing: 0.04em;
+}
+
+/* ── DIVIDER ── */
+.div { height: 1px; background: var(--border); margin: 22px 0; }
+
+/* ── SECTION LABEL ── */
+.slbl {
+  font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 7px;
+}
+.stit {
+  font-family: var(--serif); font-size: 22px;
+  font-weight: 400; line-height: 1.2; margin-bottom: 13px;
+}
+
+/* ── FOOTER ── */
+.foot {
+  background: var(--ink); color: rgba(255,255,255,0.38);
+  padding: 26px 20px; font-size: 12px; line-height: 1.7;
+  margin-top: 6px;
+}
+.footn { font-family: var(--serif); font-size: 20px; font-style: italic; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+
+/* ── COACH NOTE ── */
+.cnote { padding: 20px 18px; font-size: 15px; color: var(--ink-mid); line-height: 1.85; }
+.cnote p { margin-bottom: 15px; }
+.cnote p:last-child { margin-bottom: 0; }
+.csig { font-family: var(--serif); font-size: 20px; font-style: italic; color: var(--ink); padding: 4px 18px 22px; }
+</style>
+</head>
+<body>
+
+<!-- ════ COVER ════ -->
+<div id="cover">
+  <div class="cover-eyebrow">Personalised Training & Nutrition — Phase 1</div>
+  <div class="cover-name">Surajit<br><em>Banerjee</em></div>
+  <div class="cover-sub">A 2-week kickstart plan built around your T1D, your schedule, and your goals.</div>
+  <div class="cover-pills">
+    <span class="cpill">Muscle Gain</span>
+    <span class="cpill">BG Control</span>
+    <span class="cpill">T1D-Optimised</span>
+    <span class="cpill">2 Weeks</span>
+  </div>
+  <div class="cover-coach">Surabhi</div>
+  <div class="cover-role">Certified Fitness &amp; Nutrition Coach · April 2026</div>
+</div>
+
+<!-- ════ SECTION: NOTE ════ -->
+<span class="sec-anchor" id="note"></span>
+<div class="ph"><div class="ph-eye">From your coach</div><div class="ph-title">A note before<br>we begin.</div></div>
+<div class="cnote">
+  <p>Surajit, I know you have been on a 1,600 calorie plan with just 60g of protein. That is not enough to build muscle — but I also know we cannot jump too aggressively overnight, especially with T1D and fixed insulin doses. So I have set this first phase at <strong>2,200–2,400 kcal</strong> with <strong>100g of protein</strong>. A meaningful step up your body can safely adapt to.</p>
+  <p>I have gone through your full blood report, your insulin timing, your schedule, and the night-time sugar crash pattern. Everything in this plan is built around your specific situation, not a template.</p>
+  <p>This plan runs for <strong>2 weeks</strong>. After that we review together and adjust. I need you to send me daily WhatsApp updates — workout done or not, and food photos of every meal. That is how I guide your portion sizes without a weighing scale.</p>
+  <p>Follow this, check in daily, and keep your endocrinologist in the loop. I handle the training and nutrition. Your doctor handles the insulin. We work together.</p>
+</div>
+<div class="csig">— Surabhi</div>
+
+<div class="cx">
+  <div class="div"></div>
+
+  <!-- DAILY CHECK-IN -->
+  <div class="slbl">Daily check-in</div>
+  <div class="stit">What I need from<br>you every day.</div>
+  <div class="al i">Send these on WhatsApp every day for 2 weeks. No weighing scale needed — food photos do the work.</div>
+  <div class="card">
+    <div class="cir"><div class="cil">Workout update</div><div class="civ">Message me after every session: done or skipped, which day (Day 1/2/3/4), how you felt. If skipped — tell me why. No judgment.</div></div>
+    <div class="cir"><div class="cil">Food photos</div><div class="civ">Photo of every meal before eating — all 5 meals. Most important check-in. I use it to calibrate your portions in real time.</div></div>
+    <div class="cir"><div class="cil">Blood sugar</div><div class="civ">Any glucometer reading — before gym, before bed, after meals. Share it. Builds a useful pattern over time.</div></div>
+    <div class="cir"><div class="cil">Energy &amp; sleep</div><div class="civ">One line per day. "Slept 6 hrs, energy okay" is enough. Tells me how your body is adapting.</div></div>
+  </div>
+  <div class="al i"><strong>Review after 2 weeks:</strong> We check weight, energy, blood sugar patterns — then I update the plan for Phase 2.</div>
+
+  <div class="div"></div>
+
+  <!-- PLAN NUMBERS -->
+  <div class="slbl">Your numbers</div>
+  <div class="stit">Plan overview &amp;<br>daily targets.</div>
+
+  <div class="stats">
+    <div class="st"><div class="stl">Daily calories</div><div class="stv">2,200–2,400</div><div class="stu">~200 kcal surplus</div></div>
+    <div class="st"><div class="stl">Protein</div><div class="stv">100g</div><div class="stu">up from 60g</div></div>
+    <div class="st"><div class="stl">Carbs</div><div class="stv">~270g</div><div class="stu">white rice is fine</div></div>
+    <div class="st"><div class="stl">Fats</div><div class="stv">~65g</div><div class="stu">less oil in cooking</div></div>
+    <div class="st"><div class="stl">Training days</div><div class="stv">4</div><div class="stu">Mon/Tue/Thu/Sat</div></div>
+    <div class="st"><div class="stl">Duration</div><div class="stv">2 wks</div><div class="stu">then review</div></div>
+  </div>
+
+  <div class="card">
+    <div class="tr"><div class="trm">Your TDEE</div><div class="trv">~2,100 kcal/day</div><div class="trd">73kg × 1.55 activity multiplier. This is your maintenance — what you burn on a typical day.</div></div>
+    <div class="tr"><div class="trm">Previous plan</div><div class="trv" style="color:var(--accent)">1,600 kcal / 60g protein</div><div class="trd">~500 kcal below maintenance. Muscle gain was nearly impossible. Blood sugar regulation was under extra stress.</div></div>
+    <div class="tr"><div class="trm">Phase 1 target</div><div class="trv" style="color:var(--teal)">2,200–2,400 kcal / 100g protein</div><div class="trd">Modest surplus. Achievable from Indian home food without overloading kidneys.</div></div>
+    <div class="tr"><div class="trm">Why not higher?</div><div class="trv">Gradual progression</div><div class="trd">Too large a jump with fixed insulin doses is risky. We increase in steps after 2 weeks.</div></div>
+  </div>
+
+  <div class="al d"><strong>Two non-negotiable meals:</strong> 15ml insulin before breakfast and before dinner. Once injected, eat within 10–15 minutes. The entire plan is built around these two windows.</div>
+  <div class="al ok"><strong>Strength then cardio — never reversed:</strong> Strength raises blood sugar. Cardio clears it by driving glucose into muscle. This is why your HbA1c improves. Never reverse this.</div>
+</div>
+
+<!-- ════ SECTION: DIET ════ -->
+<span class="sec-anchor" id="diet"></span>
+<div class="ph"><div class="ph-eye">Nutrition</div><div class="ph-title">Your daily<br>meal plan.</div></div>
+<div class="cx">
+
+  <div class="al i"><strong>NAKPRO Impact Whey — 1 scoop (45g):</strong> 24g protein · 166 kcal · ~5g carbs · ~3g fat · 4.9g BCAA. No sugar. Mix in water only — not milk.</div>
+
+  <!-- MEAL 1 -->
+  <div class="card">
+    <div class="ch acc"><div class="ct">Meal 1 — Breakfast <span class="bx d">Pre-insulin</span></div><div class="cm">~620 kcal · P 28g · C 70g · F 18g · 10:00–10:30am</div></div>
+    <div class="cb">
+      · 3 whole eggs scrambled in 1 tsp ghee<br>
+      · <strong>2–3 whole wheat chapatis</strong> OR <strong>2 slices whole wheat bread</strong> (not maida)<br>
+      · 1 cup homemade sabzi — minimal oil. Bhindi, brinjal bharta, sautéed carrot, beans, broccoli, onion, cauliflower, or peas. Chop one day, use 3–4 days.<br>
+      · 1 small banana at end of meal — slows glucose curve<br><br>
+      <em style="color:var(--ink-soft);font-size:12.5px">Milk removed — eggs + milk together can cause bloating. Have 150ml milk as a mid-morning drink at 12:30pm if you want it.</em>
+      <div class="nt d">Office days: take insulin at home by 10am and eat before leaving. Set a daily alarm. Do not skip after injecting.</div>
+    </div>
+  </div>
+
+  <!-- MEAL 2 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Meal 2 — Lunch</div><div class="cm">~600 kcal · P 35g · C 60g · F 15g · 1:30–2:00pm</div></div>
+    <div class="cb">
+      <strong>Choose one protein:</strong><br>
+      · 150g chicken — grilled or curry <span class="bx ok">preferred</span><br>
+      <em style="font-size:12px;color:var(--ink-soft)">Palm-sized, 1 finger thick = 1 standard breast</em><br>
+      · 3 whole eggs (bhurji, boiled, or curry)<br>
+      · 100g paneer or 100g firm tofu<br>
+      · 150g soya chunks in sabzi<br>
+      · 150g fish (rohu/katla) — harder to portion, more oil<br><br>
+      + 1 cup white rice · 1 cup moong/masoor dal<br>
+      + 1 cup sabzi · 1 small bowl curd (150g)
+      <div class="nt w">Office: carry tiffin or dal-rice / chicken roti at a proper dhaba. Avoid biryani, fried items, maida.</div>
+    </div>
+  </div>
+
+  <!-- MEAL 3 -->
+  <div class="card">
+    <div class="ch"><div class="ct">Meal 3 — Pre-workout <span class="bx i">Check BG if you can</span></div><div class="cm">~390 kcal · P 26g · C 45g · F 9g · 5:30–6:00pm</div></div>
+    <div class="cb">
+      · 1 scoop NAKPRO Impact Whey in 200ml water <span class="nkp">NAKPRO</span><br>
+      · 2 chapatis with 1 tbsp peanut butter<br>
+      <em style="color:var(--ink-soft);font-size:12.5px">OR office version: 1 banana + 4–5 whole wheat crackers (pack night before)</em><br><br>
+      <em style="color:var(--ink-soft);font-size:12.5px">Ideal glucometer reading before gym: 120–180 mg/dL. Below 100 — eat an extra banana first. If checking isn't practical every day that's okay — just make sure you've eaten this snack and feel normal.</em>
+      <div class="nt w">Office: pack whey shaker + crackers + banana the night before. Cannot be replaced with canteen food.</div>
+    </div>
+  </div>
+
+  <!-- MEAL 4 -->
+  <div class="card">
+    <div class="ch acc"><div class="ct">Meal 4 — Dinner <span class="bx d">Pre-insulin</span></div><div class="cm">~780 kcal · P 42g · C 80g · F 20g · 9:00–9:30pm</div></div>
+    <div class="cb">
+      <strong>Avoid chicken twice. Choose one protein:</strong><br>
+      · 3–4 eggs (bhurji, curry, boiled) <span class="bx ok">default if had chicken at lunch</span><br>
+      · 100g paneer (bhurji or sabzi)<br>
+      · 100g firm tofu<br>
+      · 150g soya chunks<br>
+      · Chicken or fish (150g) only if not at lunch<br><br>
+      + 2 chapatis + 1 cup white rice (both — replenish glycogen)<br>
+      + 1 cup dal · 1 cup sabzi · 1 cup curd/raita
+      <div class="nt d">Do not reduce this meal even if not hungry after training. Office days: eat the moment you get home. Insulin first, food within 15 minutes. Not after scrolling. Not after a shower.</div>
+    </div>
+  </div>
+
+  <!-- BEDTIME -->
+  <div class="card hi">
+    <div class="ch acc"><div class="ct">Bedtime snack <span class="bx d">Mandatory every training night</span></div><div class="cm">~150 kcal · P 5g · C 14g · F 7g · 10:30–11:00pm</div></div>
+    <div class="cb">
+      Choose one:<br>
+      · Small bowl curd (100g) + 1 tsp honey<br>
+      · 2 whole wheat crackers + 1 tbsp peanut butter<br>
+      · 1 glass warm full-fat milk (200ml)<br>
+      · Small handful of mixed nuts (almonds, walnuts)<br><br>
+      This prevents blood sugar crashing at 2–4am. After strenuous training, muscles keep pulling glucose for 6–8 hours while you sleep. This 2-minute snack is the fix.
+      <div class="nt d">Heavy leg days: check glucometer before bed if possible. Target 120–150 mg/dL. Below 100: snack + banana. Keep glucose tablets on your bedside table every training night.</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- GOOD/AVOID -->
+  <div class="slbl">Food notes</div>
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--teal)">Good carb sources</div></div>
+    <div class="cb">White rice (controlled) · Whole wheat chapati · Whole wheat bread · Oats · Dal · Banana · Apple · Sweet potato</div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct" style="color:var(--accent)">Avoid</div></div>
+    <div class="cb">Maida bread · Sugar biscuits · Packaged juices · Soft drinks · Sweets &amp; mithai · Deep fried snacks · Dates</div>
+  </div>
+  <div class="al ok"><strong>Sabzi prep tip:</strong> Chop bhindi, carrot, beans, cauliflower, broccoli, peas on Sunday. Cook with minimal oil over 3–4 days. Makes daily home sabzi effortless.</div>
+
+  <div class="div"></div>
+
+  <!-- SNACKS -->
+  <div class="slbl">When hunger hits</div>
+  <div class="stit">5 safe snack options.</div>
+  <div class="snk"><div class="snkn">1. Roasted chana + sprouts chaat</div><div class="snkb">Roasted black chana + sprouted moong + onion, tomato, cucumber, lemon juice, chaat masala. Eat fresh.</div><div class="snkm">~150 kcal · P 8g · Low GI · High fibre</div></div>
+  <div class="snk"><div class="snkn">2. Roasted makhana (fox nuts)</div><div class="snkb">Dry roast with 1 tsp ghee, salt, pepper. Done in 5 min. Medium bowlful per serving. Great late-night option.</div><div class="snkm">~100 kcal · Low GI · Good night snack</div></div>
+  <div class="snk"><div class="snkn">3. 2 boiled eggs with chaat masala</div><div class="snkb">Boil in advance, keep in fridge. Salt, pepper, chaat masala. Quickest protein snack — zero cooking.</div><div class="snkm">~140 kcal · P 12g · Zero carbs</div></div>
+  <div class="snk"><div class="snkn">4. Paneer cubes (raw or grilled)</div><div class="snkb">50–60g cubed paneer with chaat masala and pepper. Eat raw or lightly pan-grill with 1 tsp oil.</div><div class="snkm">~120 kcal · P 8g · Low GI</div></div>
+  <div class="snk"><div class="snkn">5. Plain curd (dahi) with jeera</div><div class="snkb">150g plain curd with roasted jeera powder and black salt. No sugar. Cool and filling.</div><div class="snkm">~90 kcal · P 6g · Probiotic · Stabilises BG</div></div>
+  <div class="al w"><strong>T1D snacking rule:</strong> These are safe between meals when no active insulin is in your system. Sudden shakiness + hunger = possible hypo — grab glucose tablets or a banana first, not a snack.</div>
+</div>
+
+<!-- ════ SECTION: WORKOUT ════ -->
+<span class="sec-anchor" id="workout"></span>
+<div class="ph"><div class="ph-eye">Training</div><div class="ph-title">Your 4-day<br>strength plan.</div></div>
+<div class="cx">
+  <div class="al ok"><strong>Every session:</strong> 30 min strength → 25–30 min moderate cardio. Never reverse this. Warm-up video link will be shared with you directly.</div>
+
+  <!-- DAY 1 -->
+  <div class="dc" id="d1">
+    <div class="dh" onclick="tog('d1')">
+      <div><div class="dtitle">Day 1 — Monday</div><div class="dfocus">Upper body · Push</div></div>
+      <div class="dtog"><span></span><span></span><span></span></div>
+    </div>
+    <div class="dbody">
+      <div class="wu"><strong>Warm-up (5–8 min):</strong> 3 min treadmill walk → 10 arm circles each way → 10 shoulder rolls → 10 chest openers → 10 bodyweight push-ups → 30 sec dead hang</div>
+      <div class="exh"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+      <div class="exrow"><span class="exname">Barbell bench press</span><span class="exnum">4</span><span class="exnum">6–8</span><span class="exnum">2 min</span></div>
+      <div class="exrow"><span class="exname">Incline dumbbell press</span><span class="exnum">3</span><span class="exnum">8–10</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Seated DB shoulder press</span><span class="exnum">3</span><span class="exnum">8–10</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Cable lateral raise</span><span class="exnum">3</span><span class="exnum">12–15</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Tricep pushdown (cable)</span><span class="exnum">3</span><span class="exnum">12–15</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Overhead tricep extension</span><span class="exnum">2</span><span class="exnum">12–15</span><span class="exnum">60s</span></div>
+      <div class="cbar ok">Post-strength: 25 min treadmill incline walk (5–6 km/h, 8–10% incline) or stationary bike — moderate pace</div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="dc" id="d2">
+    <div class="dh" onclick="tog('d2')">
+      <div><div class="dtitle">Day 2 — Tuesday</div><div class="dfocus">Lower body · Quad dominant</div></div>
+      <div class="dtog"><span></span><span></span><span></span></div>
+    </div>
+    <div class="dbody">
+      <div class="wu"><strong>Warm-up (8–10 min):</strong> 3 min treadmill walk → 10 bodyweight squats → 10 leg swings each leg → 10 hip circles → 10 glute bridges → 10 walking lunges (no weight)</div>
+      <div class="exh"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+      <div class="exrow"><span class="exname">Barbell back squat</span><span class="exnum">4</span><span class="exnum">6–8</span><span class="exnum">2 min</span></div>
+      <div class="exrow"><span class="exname">Leg press</span><span class="exnum">3</span><span class="exnum">10–12</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">DB walking lunge</span><span class="exnum">3</span><span class="exnum">10 each</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Leg extension machine</span><span class="exnum">3</span><span class="exnum">12–15</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Seated calf raise</span><span class="exnum">4</span><span class="exnum">15–20</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Plank hold</span><span class="exnum">3</span><span class="exnum">30–45s</span><span class="exnum">45s</span></div>
+      <div class="cbar w">Post-strength: 30 min stationary bike — moderate resistance. Highest nocturnal hypo risk night: big dinner + bedtime snack are non-negotiable.</div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="dc" id="d3">
+    <div class="dh" onclick="tog('d3')">
+      <div><div class="dtitle">Day 3 — Thursday</div><div class="dfocus">Upper body · Pull</div></div>
+      <div class="dtog"><span></span><span></span><span></span></div>
+    </div>
+    <div class="dbody">
+      <div class="wu"><strong>Warm-up (5–8 min):</strong> 3 min treadmill walk → 10 band pull-aparts → 10 scapular retractions → 10 face pulls (light) → 10 cat-cow stretches → 5× dead hangs (5 sec each)</div>
+      <div class="exh"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+      <div class="exrow"><span class="exname">Pull-ups or lat pulldown</span><span class="exnum">4</span><span class="exnum">6–8</span><span class="exnum">2 min</span></div>
+      <div class="exrow"><span class="exname">Barbell bent-over row</span><span class="exnum">4</span><span class="exnum">6–8</span><span class="exnum">2 min</span></div>
+      <div class="exrow"><span class="exname">Seated cable row</span><span class="exnum">3</span><span class="exnum">10–12</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Face pulls (cable)</span><span class="exnum">3</span><span class="exnum">15–20</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Barbell or DB curl</span><span class="exnum">3</span><span class="exnum">10–12</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Hammer curl</span><span class="exnum">2</span><span class="exnum">12</span><span class="exnum">60s</span></div>
+      <div class="cbar ok">Post-strength: 25 min treadmill incline walk — most important cardio session of the week for HbA1c control</div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="dc" id="d4">
+    <div class="dh" onclick="tog('d4')">
+      <div><div class="dtitle">Day 4 — Saturday</div><div class="dfocus">Lower body · Hip dominant</div></div>
+      <div class="dtog"><span></span><span></span><span></span></div>
+    </div>
+    <div class="dbody">
+      <div class="wu"><strong>Warm-up (8–10 min):</strong> 3 min treadmill walk → 10 glute bridges → 10 RDL with empty bar → 10 hip flexor stretches each side → 10 lateral bodyweight side steps → 10 single-leg hip hinges</div>
+      <div class="exh"><span>Exercise</span><span>Sets</span><span>Reps</span><span>Rest</span></div>
+      <div class="exrow"><span class="exname">Romanian deadlift</span><span class="exnum">4</span><span class="exnum">6–8</span><span class="exnum">2 min</span></div>
+      <div class="exrow"><span class="exname">Hip thrust (barbell)</span><span class="exnum">4</span><span class="exnum">8–10</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Leg curl machine</span><span class="exnum">3</span><span class="exnum">10–12</span><span class="exnum">90s</span></div>
+      <div class="exrow"><span class="exname">Single-leg press</span><span class="exnum">3</span><span class="exnum">10 each</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Standing calf raise</span><span class="exnum">4</span><span class="exnum">15–20</span><span class="exnum">60s</span></div>
+      <div class="exrow"><span class="exname">Ab wheel rollout</span><span class="exnum">3</span><span class="exnum">8–12</span><span class="exnum">60s</span></div>
+      <div class="cbar w">Post-strength: 30 min treadmill walk or elliptical — steady state only. Second highest nocturnal hypo risk night.</div>
+    </div>
+  </div>
+
+  <div class="al ok"><strong>Progressive overload:</strong> Hit the top of the rep range for 2 sessions in a row → add 2.5kg. Do not skip warm-up.</div>
+</div>
+
+<!-- ════ SECTION: SUPPLEMENTS ════ -->
+<span class="sec-anchor" id="supps"></span>
+<div class="ph"><div class="ph-eye">Supplements</div><div class="ph-title">What to take<br>and when.</div></div>
+<div class="cx">
+  <div class="al ok">Simple, evidence-backed, all safe for T1D. Nothing here will spike your blood sugar.</div>
+  <div class="card">
+    <div class="sr"><div class="srn">NAKPRO Impact Whey <span class="nkp">NAKPRO</span></div><div class="srt">1 scoop (45g) in 200ml water at 5:30pm daily</div><div class="srw">24g protein, 166 kcal, no added sugar. Fills your protein gap without spiking blood sugar. You already have it — use it every day.</div></div>
+    <div class="sr"><div class="srn">Creatine monohydrate</div><div class="srt">Training days: 5g post-workout with dinner · Rest days: 5g with any meal</div><div class="srw">Improves strength and muscle volume. Safe for T1D. Some evidence it improves insulin sensitivity. Take daily without breaks — you already have it.</div></div>
+    <div class="sr"><div class="srn">Vitamin D3 + K2</div><div class="srt">2,000–4,000 IU D3 + 100mcg K2 with breakfast</div><div class="srw">T1D patients have higher rates of Vitamin D deficiency linked to worse insulin sensitivity. Get your D level tested and supplement until then.</div></div>
+    <div class="sr"><div class="srn">Magnesium glycinate</div><div class="srt">300–400mg before bed on training nights</div><div class="srw">Supports recovery, sleep quality, and glucose metabolism. Poor sleep and stress deplete magnesium. Glycinate form is gentlest on stomach.</div></div>
+    <div class="sr"><div class="srn">Omega-3 fish oil <span style="font-size:11px;font-weight:400;color:var(--ink-soft)">(optional)</span></div><div class="srt">1–2g EPA+DHA with any meal daily</div><div class="srw">Your lipids are already excellent. Low-cost, long-term insurance for heart and joint health given T1D.</div></div>
+  </div>
+  <div class="al d"><strong>No pre-workout stimulants:</strong> High caffeine raises cortisol and blood sugar unpredictably. Your 1 daily coffee is fine. Dedicated pre-workouts are not — fix sleep first. That will give you more energy than any supplement.</div>
+</div>
+
+<!-- ════ SECTION: SAFETY ════ -->
+<span class="sec-anchor" id="safety"></span>
+<div class="ph"><div class="ph-eye">Safety protocols</div><div class="ph-title">Rules I need<br>you to follow.</div></div>
+<div class="cx">
+  <div class="al d">These are not suggestions. Read this carefully and follow it on every training day.</div>
+  <div class="card">
+    <div class="sfr"><div class="sfl">Before every session</div><div class="sfv">Check glucometer if possible — target 120–180 mg/dL. Below 100: eat a banana, wait 15 min, then go. Above 250: skip training and contact your doctor. If checking isn't always practical, make sure you've eaten your pre-workout snack and feel normal.</div></div>
+    <div class="sfr"><div class="sfl">Hypo signs mid-workout</div><div class="sfv">Sudden shakiness · sweating beyond normal · confusion · pale skin · weakness · unexplained anxiety. <strong>Stop immediately.</strong> Take 15–20g fast carbs (glucose tablets, banana, juice). Sit down. Do not resume.</div></div>
+    <div class="sfr"><div class="sfl">Carry always</div><div class="sfv">Glucose tablets or banana in your gym bag every session. On training nights, keep glucose tablets on your bedside table before sleeping.</div></div>
+    <div class="sfr"><div class="sfl">Nocturnal hypo</div><div class="sfv">Wake sweating or shaky: 15–20g fast carbs immediately. Sit up. Wait 15 min. Follow with crackers + peanut butter. If this happens more than twice — tell me and your doctor. Evening insulin may need adjustment.</div></div>
+    <div class="sfr"><div class="sfl">Alcohol</div><div class="sfv">Blocks liver from releasing glucose. Never after strenuous training, never on empty stomach, always eat carbs alongside. No dates — removed from your plan.</div></div>
+    <div class="sfr"><div class="sfl">Sleep</div><div class="sfv">5–6 hrs is working against your gains and blood sugar. Cortisol from poor sleep raises blood sugar and blunts recovery. Aim for 7 hours minimum. Magnesium before bed will help. This matters as much as your workout.</div></div>
+  </div>
+  <div class="al ok"><strong>Recheck blood work in 3 months:</strong> HbA1c, fasting + post-prandial glucose, ALP, and kidney function. These are our objective markers of whether this plan is working.</div>
+</div>
+
+<div class="foot">
+  <div class="footn">Surabhi</div>
+  Certified Fitness &amp; Nutrition Coach<br>
+  Phase 1 — April 2026 · Valid 2 weeks<br>
+  Client: Surajit Banerjee · 9064867984<br><br>
+  <span style="font-size:11px;color:rgba(255,255,255,0.18)">This plan is for fitness purposes only and does not replace medical advice. Always consult your endocrinologist before changing insulin dosing.</span>
+</div>
+
+<!-- ════ BOTTOM NAV ════ -->
+<nav class="bnav">
+  <a href="#note" onclick="hl(this)">
+    <span class="bnav-icon">📋</span>Note
+  </a>
+  <a href="#diet" onclick="hl(this)">
+    <span class="bnav-icon">🍽</span>Diet
+  </a>
+  <a href="#workout" onclick="hl(this)">
+    <span class="bnav-icon">💪</span>Train
+  </a>
+  <a href="#supps" onclick="hl(this)">
+    <span class="bnav-icon">💊</span>Supps
+  </a>
+  <a href="#safety" onclick="hl(this)">
+    <span class="bnav-icon">🛡</span>Safety
+  </a>
+</nav>
+
+<script>
+function tog(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function hl(el) {
+  document.querySelectorAll('.bnav a').forEach(a => a.style.color = '');
+  el.style.color = '#fff';
+  setTimeout(() => { el.style.color = ''; }, 800);
+}
+// Highlight active nav based on scroll
+const anchors = ['note','diet','workout','supps','safety'];
+const navLinks = document.querySelectorAll('.bnav a');
+function updateNav() {
+  let current = anchors[0];
+  anchors.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 80) current = id;
+  });
+  navLinks.forEach(a => {
+    const isActive = a.getAttribute('href') === '#' + current;
+    a.style.color = isActive ? '#ffffff' : '';
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+</script>
+</body>
+</html>
